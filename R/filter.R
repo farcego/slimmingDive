@@ -84,3 +84,64 @@ driftFilter <- function(Data){
     final <- final[complete.cases(final), ]
     return(final)
 }
+
+
+driftFilter2 <- function(Data) {
+    keep <- with(Data,
+        (order == "2.1.3.4" & NDE < 0 &
+             d1 < .8 & propseg1 > 40 & sratio < 10) |
+
+        (order == "2.1.3.4" & NDE > 0 &
+             sdd > .13 & sdd < .4 & t1 > 7 & t1 < 14 &
+             t4 > 90 & modres4 > -100 & modres4 < 0) |
+
+        (order == "2.1.4.3" & NDE < 0 &
+             d1 < .7 & d4 < .8 & t1 < 14 &
+             propseg1 > 40 & mrratio < .15) |
+
+        (order == "2.1.4.3" & NDE > 0 &
+             mdepthbias < 0 & d4 < .6 & mrratio < .2 & t1 < 15) |
+
+        (order == "2.4.1.3" & NDE > 0 &
+             t1 < 14 & mdepthr > 1 & mdepthr < 1.5 &
+             d4 < .8 & mrratio < .25 & propseg3 > 30) |
+
+        (order == "2.4.1.3" & NDE < 0 &
+             d1 < .8 & d4 < .8 & t1 < 14 & modres1 < 0 &
+             mrratio < .15 & meand < .8 & mdepthr > .6 & mdepthr < 1.4) |
+
+        (order == "3.1.2.4" & NDE < 0 &
+             t1 < 14 & propseg1 > 40 & d1 < .6) |
+
+        (order == "3.1.2.4" & NDE > 0 &
+             t1 < 14 & d4 < .7 & propseg1 < 15 &
+             d1 < .85 & mdepthr > .8 & mdepthr < 1.5 & propseg2 > 40) |
+
+        (order == "3.1.4.2" & NDE > 0 &
+             t1 < 12 & sdd > .1 & sdd < .3 &
+             mdepthr > .8 & mdepthr < 1.3 & propseg2 > 20 &
+             mrratio < .3 & t4 > 90) |
+
+        (order == "3.1.4.2" & NDE < 0 &
+             d1 < .8 & d4 < .8 & propseg1 > 40 & sratio < 10) |
+
+        (order == "3.2.1.4" &
+             propseg2 > 45 & d2 < .8 & mrratio < .2) |
+
+        (order == "3.4.1.2" & NDE < 0 &
+             d1 < .8 & t1 < 14 & propseg3 < 20 &
+             d4 < .8 & mrratio < .2) |
+
+        (order == "3.4.1.2" & NDE > 0 &
+             modres1 < 0 & d4 < .8 & t1 < 12 &
+             t4 > 85 & sratio > 2 & sratio < 7) |
+
+        (order == "4.2.1.3" & NDE > 0 &
+             t1 < 8 & mdepthr > .8 & mdepthr < 2 & t4 > 80) |
+
+        (order == "4.2.1.3" & NDE < 0 &
+             d2 < .8 & d4 < .8 & mrratio < .2 & t4 > 85 & t1 < 9)
+    )
+
+    Data[keep & complete.cases(Data), ]
+}
