@@ -12,7 +12,7 @@
 ##' @return A data.frame containing the selected dives.
 ##' @seealso formatDives, checkDives, driftFilter
 ##' @export
-selDives <- function(Data, min.dur = 500,
+selDives <- function(Data, min.dur = 300,
                      min.dep = 100, check = TRUE,
                      ip = 4L) {
 
