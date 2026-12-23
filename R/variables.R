@@ -133,13 +133,12 @@ mDepthR <- function(x){
 ##' @noRd
 avRatio <- function(x){
     avratio=numeric()
-    a.n <- as.numeric
-    x['Sa'] <- (a.n(x['max.depth']) / a.n(x['max.time']))
-    x['Sb'] <- (a.n(x['max.depth']) / (a.n(x['DIVE_DUR']) - a.n(x['max.time'])))
+    x['Sa'] <- (x['max.depth'] / x['max.time'])
+    x['Sb'] <- (x['max.depth'] / (x['DIVE_DUR'] - x['max.time']))
     if (x['Sa'] > x['Sb']){
-        avratio = a.n(x['Sa']) / a.n(x['Sb']) - 1
+        avratio = x['Sa'] / x['Sb'] - 1
     } else if (x['Sa'] < x['Sb']){
-        avratio = (-(a.n(x['Sb']) / a.n(x['Sa']))) + 1
+        avratio = -(x['Sb'] / x['Sa']) + 1
     } else {
         avratio=1
     }
