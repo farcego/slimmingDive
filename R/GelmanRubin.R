@@ -1,5 +1,5 @@
 ## need to be tested against CODA function. Va a ser llamada dentro de
-## las llamadas a la funcion kalman
+## las llamadas a la funcion kalman, por lo que no va a necesitar los sanity checks.
 
 ##' Gelman-Rubin potential scale reduction factor
 ##'
