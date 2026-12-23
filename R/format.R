@@ -27,7 +27,7 @@ formatDives <- function(Data, ip = 4L, tz = "UTC",
     if (!is.data.frame(Data))
         stop("Data must be a data.frame.")
 
-    if (!is.numric(ip) || length(ip) != 1L ||
+    if (!is.numeric(ip) || length(ip) != 1L ||
         !is.finite(ip) || ip < 1 || ip != floor(ip))
         stop("ip must be a positive integer.")
 
