@@ -134,33 +134,25 @@ avRatio <- function(tm, dur) {
 
 
 
-## function for generating the residuals of a fitted linear model to
-## the BSM points
-##'
-##' modRes generates the residuals of a linear model by fitting the
-##' depth points (D1..D4) vs the time points (T1..T4). While the
-##' dimension may not be of importance, the sign of the residuals is
-##' be useful for some criteria. It will just returns the residual
-##' values, not the full object of class \code{lm}. This residuals are
-##' of special interest to capture the degree of diving complexity not
-##' caugth by the BSM model.
-##' @title Least square residuals
-##' @param x a summarized dive
-##' @param res wich residual is requested \cr \itemize{ \item If
-##'     {i} it will return the residual for the {i}
-##'     inflection point \item {i>inflection points} all residuals pasted into a string
-##'     separated by dash }
-##' @return A numeric value if a single residual is requested, or a
-##'     character string if all are requested
-##' @noRd
-modRes <- function(x,res=5){
-    dd <- x[c('D1','D2','D3','D4')]
-    dt <- x[c('T1','T2','T3','T4')]
-    residuals <- residuals(lm(dd~dt))
-    if (res > length(dd)){
-        return(paste(residuals,collapse='-'))
-    } else {
-        return(residuals[res])
-    }
-}
 
+##' Calculate linear regression residuals
+##'
+##' Computes least-squares residuals simultaneously
+##' for multiple broken-stick dive profiles.
+##'
+##' @param D Numeric matrix of depths.
+##' @param T Numeric matrix of elapsed times.
+##' @return A numeric matrix of residuals.
+##' @noRd
+modRes <- function(D, T) {
+    ## Centre depths and times
+    dc <- D - rowMeans(D)
+    tc <- T - rowMeans(T)
+    ## Regression slopes
+    b <- rowSums(tc * dc) /
+        rowSums(tc^2)
+    ## Residuals
+    res <- dc - tc * b
+
+    return(res)
+}
