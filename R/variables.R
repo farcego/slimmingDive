@@ -108,27 +108,26 @@ newVarsVect <- function(Data = Data, t = FALSE){
 
     
 
-##' Function for calculating the avratio of a summarized dive.
+##' Calculate dive asymmetry
 ##'
-##' This functions calculates the deviation of the deepest point from
-##' the middle of the dive.
-##' @title Mid point ratio
-##' @param x A summarized dive profile (summarized by the Broken Stick
-##'     algorithm)
-##' @return a \code{vector} of class \code{numeric} of length 1.
+##' Computes the asymmetry ratio using the time at
+##' maximum depth and total dive duration.
+##'
+##' @param tm Numeric vector of times at maximum depth.
+##' @param dur Numeric vector of dive durations.
+##' @return A numeric vector of asymmetry ratios.
 ##' @noRd
-avRatio <- function(x){
-    avratio=numeric()
-    x['Sa'] <- (x['max.depth'] / x['max.time'])
-    x['Sb'] <- (x['max.depth'] / (x['DIVE_DUR'] - x['max.time']))
-    if (x['Sa'] > x['Sb']){
-        avratio = x['Sa'] / x['Sb'] - 1
-    } else if (x['Sa'] < x['Sb']){
-        avratio = -(x['Sb'] / x['Sa']) + 1
-    } else {
-        avratio=1
-    }
-    return(avratio)
+avRatio <- function(tm, dur) {
+    r <- (dur - tm) / tm
+    out <- rep(NA_real_, length(r))
+    i <- which(r > 1)
+    out[i] <- r[i] - 1
+    i <- which(r < 1)
+    out[i] <- 1 - 1 / r[i]
+    ## Preserve the original equality convention
+    out[which(r == 1)] <- 1
+
+    return(out)
 }
 
 
