@@ -105,20 +105,6 @@ newVarsVect <- function(Data = Data, t = FALSE){
     return(Data)
 }
 
-##' MdepthR
-##'
-##' Internal function to calculate mDepthR. Shouldn't be called by the
-##' end user
-##' @title MdepthR
-##' @param x a summarized dive
-##' @return the computed value
-##' @noRd
-mDepthR <- function(x){
-    a.n <- as.numeric
-    dd <- a.n(x[c('D1','D2','D3','D4')])
-    mdept <- mean(dd)/as.numeric(x['max.depth'])
-    return(mdept)
-}
 
     
 
